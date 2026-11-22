@@ -1,1 +1,22 @@
-.alzlib
+# Terraform working directories and local CLI configuration
+**/.terraform/
+.terraformrc
+terraform.rc
+*.tfrc
+
+# State files can contain credentials and other sensitive values
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Saved plans and crash reports
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Azure Landing Zone Provider specific files
+*.alzlib
+
+# Console Ansi log files
+*.ansi
