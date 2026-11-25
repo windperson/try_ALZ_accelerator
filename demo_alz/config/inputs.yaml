@@ -8,7 +8,7 @@
 # You can find them here: https://aka.ms/alz/acc/bootstrap/local/variables
 
 ## Decision 4: Bootstrap Resource Azure Region
-bootstrap_location: "<region-1>"
+bootstrap_location:  "taiwannorth"
 
 ## Decision 6: Parent Management Group
 root_parent_management_group_id: ""  # Leave empty to use Tenant Root Group
@@ -26,15 +26,25 @@ bootstrap_subscription_id: ""  # Leave empty to use the subscription connected t
 ## Decision 9: Bootstrap Resource Naming.
 # Default names can be found here: https://aka.ms/alz/acc/bootstrap/local/resourcenames
 # For fully custom naming see the FAQ here: https://aka.ms/alz/acc/faq/bootstrap
-service_name: "alz"
-environment_name: "mgmt"
-postfix_number: 1
+# service_name: "management"
+# service_name_short: "mgmt"
+# environment_name: "mgmt"
+# postfix_number: 1
+# random_string: ""
+resource_names:
+  resource_group_state: "rg-mgmt-terraform"
+  resource_group_identity: "rg-mgmt-terraform"
+  storage_account: "" # storage account assigned for bootstrap resources, must obey the Azure naming rules of storage account names
+  storage_container: "" # container assigned for bootstrap resources
+
 
 # Local Specific Inputs
 
 ## Whether to create bootstrap resource in Azure
 # This is not required if you plan to setup you own Identities, etc.
 create_bootstrap_resources_in_azure: true
+storage_account_replication_type: "LRS"  # Currently Taiwan North region only supports LRS for storage account replication
+move_subscriptions_to_target_management_group: true
 
 ## Target Directory for generated files
 # Leave empty to use the standard output directory

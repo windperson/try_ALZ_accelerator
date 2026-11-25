@@ -18,5 +18,12 @@ crash.*.log
 # Azure Landing Zone Provider specific files
 *.alzlib
 
-# Console Ansi log files
+# Ignore Console Ansi / no-color log files
 *.ansi
+*.log
+
+# ALZ Accelerator powershell downloaded binary tools
+**/.tools
+
+# ALZ Accelerator generated files
+**/pwsh_gen_tf

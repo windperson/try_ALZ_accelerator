@@ -1,7 +1,7 @@
 name: alz_custom
 management_groups:
   - id: alz
-    display_name: Azure Landing Zones
+    display_name: CustomAlzRoot 
     archetypes:
       - root_custom
     exists: false
@@ -28,26 +28,40 @@ management_groups:
     exists: false
     parent_id: landingzones
 
+  - id: corp-cloudservice
+    display_name: Corp-CloudService
+    archetypes:
+      - corp_custom
+    exists: false
+    parent_id: landingzones
+
+  - id: corp-test
+    display_name: Corp-Test
+    archetypes:
+      - corp_custom
+    exists: false
+    parent_id: landingzones
+
   - id: online
-    display_name: Online
+    display_name: Customer-Online
     archetypes:
       - online_custom
     exists: false
     parent_id: landingzones
 
-  - id: local
-    display_name: Local
-    archetypes:
-      - local_custom
-    exists: false
-    parent_id: landingzones
+  # - id: local
+  #   display_name: Local
+  #   archetypes:
+  #     - local_custom
+  #   exists: false
+  #   parent_id: landingzones
 
-  - id: sandbox
-    display_name: Sandbox
-    archetypes:
-      - sandbox_custom
-    exists: false
-    parent_id: alz
+  # - id: sandbox
+  #   display_name: Sandbox
+  #   archetypes:
+  #     - sandbox_custom
+  #   exists: false
+  #   parent_id: alz
 
   - id: security
     display_name: Security
@@ -77,9 +91,9 @@ management_groups:
     exists: false
     parent_id: platform
 
-  - id: decommissioned
-    display_name: Decommissioned
-    archetypes:
-      - decommissioned_custom
-    exists: false
-    parent_id: alz
+  # - id: decommissioned
+  #   display_name: Decommissioned
+  #   archetypes:
+  #     - decommissioned_custom
+  #   exists: false
+  #   parent_id: alz

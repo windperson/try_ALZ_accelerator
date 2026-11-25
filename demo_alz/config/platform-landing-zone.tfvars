@@ -18,7 +18,7 @@ Replacements are denoted by the dollar-dollar curly braces token (e.g. $${starte
 You can define the Azure regions to use throughout the configuration.
 The first location will be used as the primary location, the second as the secondary location, and so on.
 */
-starter_locations = ["<region-1>"]
+starter_locations = ["taiwannorth"]
 
 /*
 --- Custom Replacements ---
@@ -33,33 +33,33 @@ custom_replacements = {
   */
   names = {
     # Defender email security contact
-    defender_email_security_contact = "replace_me@replace_me.com"
+    defender_email_security_contact = "the-security-contact@example.com" # replace with the actual security contact email
 
     # Resource provisioning global connectivity
-    ddos_protection_plan_enabled = true
+    ddos_protection_plan_enabled = false
 
     # Resource provisioning primary connectivity
     primary_firewall_enabled                                             = true
-    primary_firewall_sku_tier                                            = "Premium"
+    primary_firewall_sku_tier                                            = "Standard"
     primary_firewall_management_ip_enabled                               = true
-    primary_virtual_network_gateway_express_route_enabled                = true
-    primary_virtual_network_gateway_express_route_hobo_public_ip_enabled = true
-    primary_virtual_network_gateway_vpn_enabled                          = true
+    primary_virtual_network_gateway_express_route_enabled                = false
+    primary_virtual_network_gateway_express_route_hobo_public_ip_enabled = false
+    primary_virtual_network_gateway_vpn_enabled                          = false
     primary_private_dns_zones_enabled                                    = true
-    primary_private_dns_auto_registration_zone_enabled                   = true
+    primary_private_dns_auto_registration_zone_enabled                   = false
     primary_private_dns_resolver_enabled                                 = true
     primary_bastion_enabled                                              = true
 
     # Resource group names
-    management_resource_group_name               = "rg-management-$${starter_location_01}"
-    connectivity_hub_primary_resource_group_name = "rg-hub-$${starter_location_01}"
-    dns_resource_group_name                      = "rg-hub-dns-$${starter_location_01}"
+    management_resource_group_name               = "rg-mgmt"
+    connectivity_hub_primary_resource_group_name = "rg-central-dmz"
+    dns_resource_group_name                      = "rg-central-dns-$${starter_location_01}"
     ddos_resource_group_name                     = "rg-hub-ddos-$${starter_location_01}"
     asc_export_resource_group_name               = "rg-asc-export-$${starter_location_01}"
     service_health_alerts_resource_group_name    = "rg-service-health-alerts-$${starter_location_01}"
 
     # Resource names management
-    log_analytics_workspace_name            = "law-management-$${starter_location_01}"
+    log_analytics_workspace_name            = "log-mgmt"
     ddos_protection_plan_name               = "ddos-$${starter_location_01}"
     ama_user_assigned_managed_identity_name = "uami-management-ama-$${starter_location_01}"
     dcr_change_tracking_name                = "dcr-change-tracking"
@@ -216,6 +216,10 @@ management_group_settings = {
     security = {
       subscription_id       = "$${subscription_id_security}"
       management_group_name = "security"
+    }
+    corp = {
+      subscription_id       = "$${subscription_id_corp}"
+      management_group_name = "corp"
     }
   }
   policy_assignments_to_modify = {
